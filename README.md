@@ -1,27 +1,24 @@
-# hanime-plugin
+# hanime-plugin-jv
+
+This is a fork of [hanime-plugin](https://github.com/cynthia2006/hanime-plugin), originally by Cynthia.
 
 This yt-dlp plugin adds support for numerous hentai websites, including but not limited to **hanime.tv**, **hstream.moe** and **HentaiHaven**.
 
-[![PyPI version](https://badge.fury.io/py/hanime-plugin.svg)](https://pypi.org/project/hanime-plugin/)
-
+[![PyPI version](https://badge.fury.io/py/hanime-plugin-jv.svg)](https://pypi.org/project/hanime-plugin-jv/)
+]
 ## Installation
 
 You can install this package with pip:
 ```
-pip install --user hanime-plugin
+pip install --user hanime-plugin-jv
 ```
 
->[!WARNING]
->If a bug is fixed or a feature is added, but not released on PyPI yet, do this instead:
-> ```
-> pip install "git+https://github.com/cynthia2006/hanime-plugin.git"
-> ```
 
 See [installing yt-dlp plugins](https://github.com/yt-dlp/yt-dlp#installing-plugins) for other methods of installation.
 
 ## Support
 
-The following is the support matrix of sites and the respective video resolutions offered. **To request support for a site, or complain about a broken site, please open a [Github issue](https://github.com/cynthia2006/hanime-plugin/issues).**
+The following is the support matrix of sites and the respective video resolutions offered. **To request support for a site, or complain about a broken site, please open a [GitHub issue](https://github.com/jvrcruzGAMES/hanime-plugin/issues).**
 
 |                 | 720p  | 1080p | 4K    |
 | --------------- | ----- | ----- | ----- |
