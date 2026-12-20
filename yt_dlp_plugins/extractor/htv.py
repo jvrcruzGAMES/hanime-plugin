@@ -1,12 +1,11 @@
+import hashlib
 import json
+import os
 import time
 
 from base64 import urlsafe_b64encode, urlsafe_b64decode
 
-# Cryptodomex
-from Cryptodome.Cipher import AES
-from Cryptodome.Hash import SHA256
-from Cryptodome.Random import get_random_bytes
+from tlslite.utils.cipherfactory import createAESGCM
 
 from yt_dlp.extractor.common import InfoExtractor
 from ..utils import urljoin
@@ -34,11 +33,11 @@ class HanimeTVIE(InfoExtractor):
     @classmethod
     def _digest_token(cls, o):
         o = json.dumps(o)
-        iv = get_random_bytes(12)
+        iv = os.urandom(12)
 
-        cipher = AES.new(cls._AES_KEY, AES.MODE_GCM, iv)
-        cipher.update(cls._AES_HEADER)
-        ciphertext, tag = cipher.encrypt_and_digest(o.encode('utf-8'))
+        cipher = createAESGCM(bytearray(cls._AES_KEY))
+        sealed = bytes(cipher.seal(bytearray(iv), bytearray(o.encode('utf-8')), bytearray(cls._AES_HEADER)))
+        ciphertext, tag = sealed[:-16], sealed[-16:]
 
         return into_base64(json.dumps({
             'v': 1,
@@ -52,11 +51,16 @@ class HanimeTVIE(InfoExtractor):
     def _parse_token(cls, o):
         o = json.loads(from_base64(o))
 
-        cipher = AES.new(cls._AES_KEY, AES.MODE_GCM, from_base64(o['iv']))
-        cipher.update(cls._AES_HEADER)
-        plaintext = cipher.decrypt_and_verify(from_base64(o['data']), from_base64(o['tag']))
+        cipher = createAESGCM(bytearray(cls._AES_KEY))
+        plaintext = cipher.open(
+            bytearray(from_base64(o['iv'])),
+            bytearray(from_base64(o['data']) + from_base64(o['tag'])),
+            bytearray(cls._AES_HEADER),
+        )
+        if plaintext is None:
+            raise ValueError('Invalid AES-GCM authentication tag')
 
-        return json.loads(plaintext.decode('utf-8'))
+        return json.loads(bytes(plaintext).decode('utf-8'))
 
     # Based on @barely-sad-one's code. This was perhaps reverse-engineered from the WASM code with some form of LLM assistance,
     # but it is not disclosed in the pull-request because yt-dlp has a ban on LLMs. Regardless, this approach is arguably less
@@ -68,7 +72,7 @@ class HanimeTVIE(InfoExtractor):
     @classmethod
     def _generate_credentials_local(cls):
         ts = time.time_ns() // 1000000000
-        digest = SHA256.new(f'{ts},Xkdi29,https://hanime.tv,mn2,{ts}'.encode('utf-8')).hexdigest()
+        digest = hashlib.sha256(f'{ts},Xkdi29,https://hanime.tv,mn2,{ts}'.encode('utf-8')).hexdigest()
         return digest, ts
 
     def _real_extract(self, url):

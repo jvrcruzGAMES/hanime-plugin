@@ -4,14 +4,14 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "hanime-plugin-jv"
-version = "2026.12.20"
+version = "2026.12.20.1"
 description = "A fork of the hanime extractor plugin for yt-dlp"
 authors = [
   { name = "Cynthia", email = "cynthia2048@proton.me" }
 ]
 maintainers = [{ name = "jvrcruz", email = "jvrcruz@jvrcruz.games" }]
 dependencies = [
-  "pycryptodomex>=3.23",
+  "tlslite-ng>=0.8.2",
   "yarl>=1.25"
 ]
 readme = "README.md"
