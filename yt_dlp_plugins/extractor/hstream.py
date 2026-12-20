@@ -1,9 +1,9 @@
+import hashlib
 import json
 import urllib.parse
 
 import yarl
 
-from Cryptodome.Hash import SHA1
 from yt_dlp.extractor.common import InfoExtractor
 from yt_dlp.utils import ExtractorError
 from ..utils import urljoinpath
@@ -11,7 +11,7 @@ from ..utils import urljoinpath
 # Git-style hashes
 def domain_hash(url):
     url = yarl.URL(url)
-    return SHA1.new(url.host.encode('ascii')).hexdigest()[:6]
+    return hashlib.sha1(url.host.encode('ascii')).hexdigest()[:6]
 
 class HstreamIE(InfoExtractor):
     _VALID_URL = r'https?://hstream\.moe/hentai/(?P<id>[a-z0-9\-]+)'
