@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "hanime-plugin-jv"
-version = "2026.09.27"
+version = "2026.12.20"
 description = "A fork of the hanime extractor plugin for yt-dlp"
 authors = [
   { name = "Cynthia", email = "cynthia2048@proton.me" }

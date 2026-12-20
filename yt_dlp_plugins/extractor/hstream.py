@@ -47,6 +47,14 @@ class HstreamIE(InfoExtractor):
                 results = self._extract_mpd_formats(manifest_url, video_id,
                                                     mpd_id=f'{quality}-{domain_hash(manifest_url)}',
                                                     fatal=False)
+                # Normalize Windows-style separators in DASH fragment paths.
+                for result in results:
+                    fragments = result.get('fragments')
+                    if isinstance(fragments, list):
+                        for fragment in fragments:
+                            for key in ('path', 'url'):
+                                if isinstance(fragment.get(key), str):
+                                    fragment[key] = fragment[key].replace('\\', '/')
                 formats.extend(results)
 
         if not formats:
